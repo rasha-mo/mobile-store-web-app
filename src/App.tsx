@@ -1,32 +1,38 @@
 import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import MainLayout from './components/MainLayout';
-import Navbar from './components/Navbar.jsx';
+import { CartProvider } from './context/CartContext';
+import { ThemeProvider } from './context/ThemeContext';
+import Header from './components/Header';
 import Dashboard from './pages/Dashboard';
-import Orders from './pages/Orders';
-import Companies from './pages/Companies';
-import Categories from './pages/Categories';
-import Offers from './pages/Offers';
-import Users from './pages/Users';
-import Login from './pages/Login';
+import Products from './pages/Products';
+import ProductDetail from './pages/ProductDetail';
+import Cart from './pages/Cart';
+import Checkout from './pages/Checkout';
+import Confirmation from './pages/Confirmation';
+import Profile from './pages/Profile';
 import './assets/styles/global.css';
 
 const App: React.FC = () => {
     return (
-        <BrowserRouter>
-            <MainLayout navbar={<Navbar />}>
-                <Routes>
-                    <Route path="/" element={<Dashboard />} />
-                    <Route path="/orders" element={<Orders />} />
-                    <Route path="/companies" element={<Companies />} />
-                    <Route path="/categories" element={<Categories />} />
-                    <Route path="/offers" element={<Offers />} />
-                    <Route path="/users" element={<Users />} />
-                    <Route path="/login" element={<Login />} />
-                    <Route path="*" element={<Navigate to="/" replace />} />
-                </Routes>
-            </MainLayout>
-        </BrowserRouter>
+        <ThemeProvider>
+            <CartProvider>
+                <BrowserRouter>
+                    <div className="app-container">
+                        <Header />
+                        <Routes>
+                            <Route path="/" element={<Dashboard />} />
+                            <Route path="/products" element={<Products />} />
+                            <Route path="/product/:id" element={<ProductDetail />} />
+                            <Route path="/cart" element={<Cart />} />
+                            <Route path="/checkout" element={<Checkout />} />
+                            <Route path="/confirmation/:orderId" element={<Confirmation />} />
+                            <Route path="/profile" element={<Profile />} />
+                            <Route path="*" element={<Navigate to="/" replace />} />
+                        </Routes>
+                    </div>
+                </BrowserRouter>
+            </CartProvider>
+        </ThemeProvider>
     );
 };
 

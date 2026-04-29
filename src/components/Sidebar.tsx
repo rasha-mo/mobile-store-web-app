@@ -7,6 +7,13 @@ const navigationGroups = [
         items: [{ label: 'Home', path: '/', icon: '⌂' }],
     },
     {
+        label: 'Shop',
+        items: [
+            { label: 'Products', path: '/products', icon: '🛍' },
+            { label: 'Cart', path: '/cart', icon: '🛒' },
+        ],
+    },
+    {
         label: 'Inside Board',
         items: [
             { label: 'Orders', path: '/orders', icon: '📦' },
@@ -20,10 +27,10 @@ const navigationGroups = [
 
 const Sidebar: React.FC = () => {
     return (
-        <aside className="sidebar">
+        <aside className="sidebar ref-sidebar">
             <div>
                 <h2 className="sidebar-brand">
-                    Clean<span>4</span>
+                    Talan<span>Shop</span>
                 </h2>
 
                 <nav aria-label="Sidebar Navigation" className="sidebar-nav">

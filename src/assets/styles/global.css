@@ -7,6 +7,32 @@
     --muted: #94a3b8;
     --accent: #2563eb;
     --accent-2: #06b6d4;
+    --font-body: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-heading: "Plus Jakarta Sans", Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body.dark-theme {
+    --bg: #0d0d1a;
+    --panel: #131325;
+    --panel-soft: #17172c;
+    --panel-border: rgba(255, 255, 255, 0.08);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #2563eb;
+    --accent-2: #06b6d4;
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg: #f4f7ff;
+        --panel: #ffffff;
+        --panel-soft: #f8faff;
+        --panel-border: rgba(15, 23, 42, 0.12);
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #2563eb;
+        --accent-2: #0ea5e9;
+    }
 }
 
 * {
@@ -21,7 +47,9 @@ body,
 
 body {
     margin: 0;
-    font-family: Inter, Arial, sans-serif;
+    font-family: var(--font-body);
+    font-weight: 400;
+    letter-spacing: 0.005em;
     background:
         radial-gradient(circle at top right, rgba(37, 99, 235, 0.16), transparent 28%),
         radial-gradient(circle at left bottom, rgba(56, 189, 248, 0.08), transparent 26%),
@@ -427,6 +455,247 @@ p {
     border: 1px solid rgba(37, 99, 235, 0.26);
     font-size: 12px;
     font-weight: 700;
+}
+
+/* Reference-aligned navbar and sidebar skin (scoped) */
+.ref-sidebar {
+    font-family: Inter, Arial, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.012em;
+    background: linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 14px 34px rgba(2, 6, 23, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.ref-sidebar .sidebar-brand,
+.ref-sidebar .sidebar-link,
+.ref-sidebar .sidebar-group-label {
+    transition: all 0.2s ease;
+}
+
+.ref-sidebar .sidebar-brand {
+    color: #e5e7eb;
+    font-weight: 500;
+    margin-bottom: 32px;
+}
+
+.ref-sidebar .sidebar-brand span {
+    color: #93c5fd;
+}
+
+.ref-sidebar .sidebar-nav {
+    gap: 34px;
+}
+
+.ref-sidebar .sidebar-group {
+    gap: 16px;
+}
+
+.ref-sidebar .sidebar-group-label {
+    color: #94a3b8;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.ref-sidebar .sidebar-link {
+    position: relative;
+    color: #e5e7eb;
+    font-weight: 500;
+    border-radius: 12px;
+    padding: 11px 14px 11px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.ref-sidebar .sidebar-link-icon {
+    color: #9ca3af;
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(148, 163, 184, 0.09);
+    transition: all 0.2s ease;
+}
+
+.ref-sidebar .sidebar-link:hover {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.22);
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.18), 0 10px 20px rgba(37, 99, 235, 0.25);
+}
+
+.ref-sidebar .sidebar-link-active {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.26);
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.22), 0 10px 20px rgba(37, 99, 235, 0.22);
+}
+
+.ref-sidebar .sidebar-link-active .sidebar-link-icon {
+    color: #bfdbfe;
+    background: rgba(59, 130, 246, 0.22);
+}
+
+.ref-sidebar .sidebar-link-active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: #3b82f6;
+}
+
+.ref-topbar {
+    font-family: Inter, Arial, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.012em;
+    min-height: 64px;
+    background: rgba(11, 18, 32, 0.46);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.ref-topbar .cyber-navbar-title {
+    color: #e5e7eb;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+.ref-topbar .cyber-navbar-kicker {
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.ref-topbar .cyber-navbar-left,
+.ref-topbar .cyber-navbar-right {
+    gap: 12px;
+}
+
+.ref-topbar .cyber-icon-button {
+    color: #9ca3af;
+    background: rgba(15, 23, 42, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.ref-topbar .cyber-icon-button:hover {
+    color: #e5e7eb;
+    border-color: rgba(59, 130, 246, 0.45);
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.28), 0 8px 16px rgba(37, 99, 235, 0.24);
+}
+
+.ref-topbar-search {
+    height: 40px;
+    min-width: 320px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(15, 23, 42, 0.66);
+    color: #e5e7eb;
+    padding: 0 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.ref-topbar-search::placeholder {
+    color: #94a3b8;
+}
+
+.ref-topbar-search:focus {
+    border-color: rgba(59, 130, 246, 0.45);
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.28), 0 8px 18px rgba(37, 99, 235, 0.2);
+}
+
+.ref-topbar-search-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.ref-topbar-search-wrap .ref-topbar-search {
+    padding-left: 36px;
+}
+
+.ref-topbar-search-icon {
+    position: absolute;
+    left: 12px;
+    color: #94a3b8;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.ref-topbar-search-results {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 14px 28px rgba(2, 6, 23, 0.48);
+    z-index: 80;
+}
+
+.ref-topbar-search-result {
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #e5e7eb;
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ref-topbar-search-result:hover {
+    border-color: rgba(59, 130, 246, 0.3);
+    background: rgba(59, 130, 246, 0.12);
+}
+
+body.sidebar-collapsed .ref-sidebar {
+    width: 86px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+body.sidebar-collapsed .ref-sidebar .sidebar-brand {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+body.sidebar-collapsed .ref-sidebar .sidebar-brand span,
+body.sidebar-collapsed .ref-sidebar .sidebar-group-label,
+body.sidebar-collapsed .ref-sidebar .sidebar-link span:last-child {
+    display: none;
+}
+
+body.sidebar-collapsed .ref-sidebar .sidebar-nav,
+body.sidebar-collapsed .ref-sidebar .sidebar-group,
+body.sidebar-collapsed .ref-sidebar .sidebar-list {
+    gap: 10px;
+}
+
+body.sidebar-collapsed .ref-sidebar .sidebar-link {
+    justify-content: center;
+    padding: 10px;
+}
+
+body.sidebar-collapsed .ref-sidebar .sidebar-link-active::before {
+    left: -1px;
 }
 
 .sidebar-logout-button {
@@ -976,6 +1245,65 @@ p {
     background: rgba(220, 38, 38, 0.14);
     color: #fecaca;
     font-weight: 600;
+}
+
+/* Typography hierarchy: keep primary headings bold, reduce heaviness elsewhere */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    letter-spacing: 0.01em;
+}
+
+.cyber-navbar-title,
+.cyber-page-title,
+.cyber-standalone-title,
+.stat-card-value {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+.dashboard-panel-header h3,
+.crud-modal-panel h2,
+.sidebar-brand {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+.sidebar-link,
+.crud-add-button,
+.crud-action-button,
+.crud-status-badge,
+.crud-field span,
+.cyber-page-chip,
+.cyber-score-pill,
+.cyber-navbar-kicker,
+.cyber-page-kicker,
+.sidebar-group-label,
+.crud-table th {
+    font-weight: 500;
+}
+
+.footer,
+.crud-table td,
+.crud-loading,
+.crud-error-inline,
+.distribution-legend,
+.stat-card-label,
+.sidebar-link {
+    letter-spacing: 0.005em;
+}
+
+.stat-card-label,
+.footer,
+.distribution-legend,
+.crud-table td,
+.crud-loading,
+.crud-error-inline {
+    font-weight: 400;
 }
 
 @keyframes crudFadeIn {
