@@ -2,98 +2,109 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Profile.css';
 
-interface Order {
-    id: string;
-    date: string;
-    total: number;
-    status: string;
-}
-
 const Profile: React.FC = () => {
     const navigate = useNavigate();
-    const [orders] = useState<Order[]>([
-        {
-            id: 'ORD-001',
-            date: '2024-01-15',
-            total: 299.99,
-            status: 'Delivered',
-        },
-        {
-            id: 'ORD-002',
-            date: '2024-01-20',
-            total: 149.99,
-            status: 'Processing',
-        },
-    ]);
+    const [isSignUp, setIsSignUp] = useState(false);
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [username, setUsername] = useState('');
+
+    const handleLogin = () => {
+        if (email && password) {
+            alert(`🎮 Welcome to BetMGM, ${email}! Game on! 🎰`);
+            navigate('/');
+        } else {
+            alert('Please enter email and password');
+        }
+    };
+
+    const handleSignUp = () => {
+        if (email && password && username) {
+            alert(`🎉 Account created! Welcome ${username}! Start betting now! 🚀`);
+            navigate('/');
+        } else {
+            alert('Please fill all fields');
+        }
+    };
 
     return (
         <section className="profile-page">
-            <div className="profile-header">
-                <h1 className="profile-title">My Profile</h1>
-            </div>
-
-            <div className="profile-container">
-                <div className="profile-card">
-                    <div className="profile-avatar">👤</div>
-                    <div className="profile-info">
-                        <h2>John Doe</h2>
-                        <p>john@example.com</p>
+            <div className="auth-container">
+                <div className="auth-box">
+                    <div className="auth-header">
+                        <h1>BetMGM</h1>
+                        <p className="auth-subtitle">Game. Win. Repeat.</p>
                     </div>
-                </div>
 
-                <div className="profile-section">
-                    <h3>Personal Information</h3>
-                    <div className="info-grid">
-                        <div className="info-item">
+                    <div className="auth-tabs">
+                        <button 
+                            className={`auth-tab ${!isSignUp ? 'active' : ''}`}
+                            onClick={() => setIsSignUp(false)}
+                        >
+                            Sign In
+                        </button>
+                        <button 
+                            className={`auth-tab ${isSignUp ? 'active' : ''}`}
+                            onClick={() => setIsSignUp(true)}
+                        >
+                            Sign Up
+                        </button>
+                    </div>
+
+                    <form className="auth-form" onSubmit={(e) => { e.preventDefault(); isSignUp ? handleSignUp() : handleLogin(); }}>
+                        {isSignUp && (
+                            <div className="form-group">
+                                <label>Username</label>
+                                <input 
+                                    type="text" 
+                                    placeholder="Enter your username"
+                                    value={username}
+                                    onChange={(e) => setUsername(e.target.value)}
+                                />
+                            </div>
+                        )}
+                        <div className="form-group">
                             <label>Email</label>
-                            <span>john@example.com</span>
+                            <input 
+                                type="email" 
+                                placeholder="Enter your email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                            />
                         </div>
-                        <div className="info-item">
-                            <label>Phone</label>
-                            <span>+1 (555) 123-4567</span>
+
+                        <div className="form-group">
+                            <label>Password</label>
+                            <input 
+                                type="password" 
+                                placeholder="Enter your password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                            />
                         </div>
-                        <div className="info-item">
-                            <label>Address</label>
-                            <span>123 Main Street, Apt 4B</span>
-                        </div>
-                        <div className="info-item">
-                            <label>City</label>
-                            <span>New York, NY 10001</span>
+
+                        <button type="submit" className="auth-submit">
+                            {isSignUp ? '🎮 Create Account' : '🔓 Sign In'}
+                        </button>
+                    </form>
+
+                    <div className="auth-footer">
+                        <p>First time here? No problem, just {isSignUp ? 'sign in below' : 'sign up above'}</p>
+                        <div className="social-login">
+                            <button className="social-btn" type="button">🔵 Bitcoin</button>
+                            <button className="social-btn" type="button">💳 Card</button>
                         </div>
                     </div>
                 </div>
 
-                <div className="profile-section">
-                    <h3>Order History</h3>
-                    {orders.length > 0 ? (
-                        <div className="orders-list">
-                            {orders.map(order => (
-                                <div key={order.id} className="order-item">
-                                    <div className="order-info">
-                                        <p className="order-id">{order.id}</p>
-                                        <p className="order-date">{order.date}</p>
-                                    </div>
-                                    <div className="order-status">
-                                        <span className={`status-badge ${order.status.toLowerCase()}`}>
-                                            {order.status}
-                                        </span>
-                                    </div>
-                                    <div className="order-total">
-                                        ${order.total.toFixed(2)}
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    ) : (
-                        <p className="no-orders">No orders yet. Start shopping!</p>
-                    )}
-                </div>
-
-                <div className="profile-actions">
-                    <button className="btn-edit">Edit Profile</button>
-                    <button className="btn-logout" onClick={() => navigate('/')}>
-                        Logout
-                    </button>
+                <div className="auth-promo">
+                    <h2>Welcome to BetMGM! 🎰</h2>
+                    <ul className="promo-list">
+                        <li>✨ 1000+ games</li>
+                        <li>🔐 Secure crypto betting</li>
+                        <li>⚡ Instant withdrawals</li>
+                        <li>👥 Community rewards</li>
+                    </ul>
                 </div>
             </div>
         </section>
